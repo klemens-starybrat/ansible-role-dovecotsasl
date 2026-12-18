@@ -47,7 +47,7 @@ Example Playbook
 ```yaml
 - hosts: all
   roles:
-    - klemens-st.dovecotsasl
+    - klemens-starybrat.dovecotsasl
 ```
 
 License
