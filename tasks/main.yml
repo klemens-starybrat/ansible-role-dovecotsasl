@@ -41,6 +41,9 @@
 - ansible.builtin.import_tasks: postfix_config_disable.yaml
   when: not dovecotsasl_postfix_config_enabled
 
+# This also creates /var/spool/postfix/private, which is missing on Ubuntu 26.04 until Postfix is
+# started for the first time. Dovecot can't create its socket without it, so keep this before
+# Dovecot is started.
 - name: Validate Postfix configuration.
   ansible.builtin.command: postfix check
   changed_when: false

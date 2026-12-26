@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Break the configuration and run the role.
+  block:
+    - name: Add an invalid line.
+      ansible.builtin.lineinfile:
+        path: "{{ item.path }}"
+        line: broken {{ '{{{' }} configuration
+        create: true
+        mode: "0644"
+    - name: Run the role.
+      ansible.builtin.include_role:
+        name: "{{ role_path_under_test }}"
+    - name: Record that the role succeeded.
+      ansible.builtin.set_fact:
+        failed_task: none
+  rescue:
+    - name: Record which task failed.
+      ansible.builtin.set_fact:
+        failed_task: "{{ ansible_failed_task.name }}"
+  always:
+    - name: Remove the invalid line.
+      ansible.builtin.lineinfile:
+        path: "{{ item.path }}"
+        line: broken {{ '{{{' }} configuration
+        state: absent
+- name: The validation task must be the one that failed.
+  ansible.builtin.assert:
+    that: failed_task is search(item.task, ignorecase=false)
+    fail_msg: "Expected failure in '{{ item.task }}', got '{{ failed_task }}'"

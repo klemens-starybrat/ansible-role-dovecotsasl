@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Prepare
+  ansible.builtin.import_playbook: ../resources/prepare.yml

@@ -52,6 +52,19 @@ Example Playbook
     - klemens-starybrat.dovecotsasl
 ```
 
+Testing
+-------
+
+The tests use Molecule and need Docker and rsync. They run on Ubuntu 24.04 and 26.04.
+```sh
+pip install -r molecule/requirements.txt
+molecule test --all
+```
+- `default` applies the role with default variables, logs in over SMTP, and checks that a broken configuration is rejected.
+- `optout` turns off `dovecotsasl_group_restrict` and `dovecotsasl_postfix_config_enabled` on a host where they were enabled.
+
+The containers run systemd and are privileged.
+
 License
 -------
 

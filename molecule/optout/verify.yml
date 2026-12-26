@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Verify
+  hosts: all
+  tasks:
+    - name: Users outside the smtp group can authenticate in Dovecot.
+      ansible.builtin.command: doveadm auth test bob pw1
+      changed_when: false
+    - name: The smtp group and its members are kept.
+      ansible.builtin.command: getent group smtp
+      changed_when: false
+      register: smtp_group
+      failed_when: smtp_group.rc != 0 or 'alice' not in smtp_group.stdout
+    - name: Read the Postfix configuration.
+      ansible.builtin.command: postconf -h smtpd_sasl_auth_enable smtpd_sasl_type
+      changed_when: false
+      register: postfix_config
+    - name: Postfix is back to its defaults.
+      ansible.builtin.assert:
+        that: postfix_config.stdout_lines == ['no', 'cyrus']
