@@ -13,5 +13,4 @@
     append_newline: true
     prepend_newline: true
     state: present
-    validate: 'postconf %s'
   notify: restart postfix

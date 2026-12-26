@@ -18,11 +18,16 @@
     owner: root
     group: root
     mode: "0644"
-    validate: 'doveconf %s'
   loop:
     - 11-auth-local.conf
     - 11-master-local.conf
   notify: restart dovecot
+
+# The files above are only fragments, so the configuration has to be checked as a whole.
+# Failing here prevents the restart handlers from running with a broken configuration.
+- name: Validate Dovecot configuration.
+  ansible.builtin.command: doveconf -n -c /etc/dovecot/dovecot.conf
+  changed_when: false
 
 - ansible.builtin.import_tasks: group_restrict.yaml
   when: dovecotsasl_group_restrict
@@ -35,6 +40,10 @@
 
 - ansible.builtin.import_tasks: postfix_config_disable.yaml
   when: not dovecotsasl_postfix_config_enabled
+
+- name: Validate Postfix configuration.
+  ansible.builtin.command: postfix check
+  changed_when: false
 
 - name: Configure Dovecot service.
   ansible.builtin.service:
