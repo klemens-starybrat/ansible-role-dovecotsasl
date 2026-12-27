@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Prepare
+  hosts: all
+  tasks:
+    - name: Install Postfix.
+      ansible.builtin.apt:
+        name:
+          - postfix
+          - ssl-cert
+        update_cache: true
+    # The group exists before the role runs, so the role must never remove it.
+    - name: Create groups.
+      ansible.builtin.group:
+        name: smtp
+    - name: Create users, only alice is in the smtp group.
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        groups: "{{ item.groups }}"
+        password: "{{ 'pw1' | password_hash('sha512', 'saltsalt') }}"
+      loop:
+        - { name: alice, groups: [smtp] }
+        - { name: bob, groups: [] }

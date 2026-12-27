@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Converge
+  hosts: all
+  roles:
+    - role: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}"
+      vars:
+        dovecotsasl_group_restrict: false
+        dovecotsasl_postfix_config_enabled: false

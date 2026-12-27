@@ -1,9 +1,6 @@
 # SPDX-License-Identifier: MIT
 ---
-- name: Ensure a group for smtp users is absent.
-  ansible.builtin.group:
-    name: "{{ dovecotsasl_smtp_group }}"
-    state: absent
+# The group itself is left in place, it might not have been created by this role.
 - name: Ensure login is enabled for all groups.
   ansible.builtin.lineinfile:
     path: /etc/pam.d/dovecot

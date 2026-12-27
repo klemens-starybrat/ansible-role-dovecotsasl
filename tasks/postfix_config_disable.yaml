@@ -5,5 +5,4 @@
     path: /etc/postfix/main.cf
     marker: "# {mark} ANSIBLE ROLE DOVECOTSASL MANAGED BLOCK"
     state: absent
-    validate: 'postconf %s'
   notify: restart postfix

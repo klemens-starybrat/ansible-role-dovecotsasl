@@ -6,6 +6,8 @@ An Ansible role that sets up SASL authentication for Postfix using Dovecot on De
 Requirements
 ------------
 
+ansible-core 2.16 or newer. Tested on Ubuntu 24.04 (Dovecot 2.3) and Ubuntu 26.04 (Dovecot 2.4).
+
 Postfix needs to be installed and configured. When using SASL authentication you want to allow external clients, so make sure you have:
 - `inet_interfaces = all` or set to include specific external interfaces,
 - `permit_sasl_authenticated` included in `smtpd_relay_restrictions`.
@@ -24,7 +26,7 @@ Available variables are listed below, along with default values (see defaults/ma
 dovecotsasl_group_restrict: true
 dovecotsasl_smtp_group: smtp
 ```
-If `dovecotsasl_group_restrict` is `true`, only users that are members of the `dovecotsasl_smtp_group` are able to login via SASL.
+If `dovecotsasl_group_restrict` is `true`, only users that are members of the `dovecotsasl_smtp_group` are able to login via SASL. Setting it to `false` lifts the restriction, but does not remove the group.
 ```yaml
 dovecotsasl_postfix_config_enabled: true
 ```
@@ -49,6 +51,19 @@ Example Playbook
   roles:
     - klemens-starybrat.dovecotsasl
 ```
+
+Testing
+-------
+
+The tests use Molecule and need Docker and rsync. They run on Ubuntu 24.04 and 26.04.
+```sh
+pip install -r molecule/requirements.txt
+molecule test --all
+```
+- `default` applies the role with default variables, logs in over SMTP, and checks that a broken configuration is rejected.
+- `optout` turns off `dovecotsasl_group_restrict` and `dovecotsasl_postfix_config_enabled` on a host where they were enabled.
+
+The containers run systemd and are privileged.
 
 License
 -------

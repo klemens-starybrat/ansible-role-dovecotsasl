@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Verify
+  hosts: all
+  vars:
+    role_path_under_test: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}"
+  tasks:
+    - name: Copy the SMTP AUTH test script.
+      ansible.builtin.copy:
+        src: ../resources/smtp_auth.py
+        dest: /root/smtp_auth.py
+        mode: "0644"
+    - name: Only members of the smtp group can log in, and only over TLS.
+      ansible.builtin.command: "python3 /root/smtp_auth.py {{ item }}"
+      changed_when: false
+      loop:
+        - alice pw1 PLAIN 235
+        - alice pw1 LOGIN 235
+        - alice wrong PLAIN 535
+        - bob pw1 PLAIN 535
+        - bob pw1 LOGIN 535
+
+    - name: The role rejects a broken configuration.
+      ansible.builtin.include_tasks: broken_config.yml
+      loop:
+        - path: /etc/dovecot/conf.d/99-broken.conf
+          task: Validate Dovecot configuration.
+        - path: /etc/postfix/main.cf
+          task: Validate Postfix configuration.
