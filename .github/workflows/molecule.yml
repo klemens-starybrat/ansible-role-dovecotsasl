@@ -6,7 +6,7 @@ on:
   push:
     branches:
       - master
-  # Catches breaking package updates in Ubuntu.
+  # Catches breaking package updates in Debian and Ubuntu.
   schedule:
     - cron: '23 4 3 * *'
   workflow_dispatch:
