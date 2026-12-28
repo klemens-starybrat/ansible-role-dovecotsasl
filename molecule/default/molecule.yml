@@ -8,7 +8,7 @@ platforms:
     name: dovecotsasl-${MOLECULE_SCENARIO_NAME}-noble
     image: ubuntu:24.04
     dockerfile: ../resources/Dockerfile.j2
-    # systemd in Ubuntu 26.04 needs cgroup v2, so mount it if the host still uses v1.
+    # Recent systemd needs cgroup v2, so mount it if the host still uses v1.
     command: >-
       sh -c '[ -f /sys/fs/cgroup/cgroup.controllers ] ||
       { umount -R /sys/fs/cgroup; mount -t cgroup2 cgroup2 /sys/fs/cgroup; };
@@ -22,6 +22,9 @@ platforms:
   - <<: *platform
     name: dovecotsasl-${MOLECULE_SCENARIO_NAME}-resolute
     image: ubuntu:26.04
+  - <<: *platform
+    name: dovecotsasl-${MOLECULE_SCENARIO_NAME}-trixie
+    image: debian:trixie
 provisioner:
   name: ansible
 verifier:

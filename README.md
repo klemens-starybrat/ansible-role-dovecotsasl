@@ -6,7 +6,7 @@ An Ansible role that sets up SASL authentication for Postfix using Dovecot on De
 Requirements
 ------------
 
-ansible-core 2.16 or newer. Tested on Ubuntu 24.04 (Dovecot 2.3) and Ubuntu 26.04 (Dovecot 2.4).
+ansible-core 2.16 or newer. Tested on Ubuntu 24.04 (Dovecot 2.3), Ubuntu 26.04 (Dovecot 2.4) and Debian 13 Trixie (Dovecot 2.4).
 
 Postfix needs to be installed and configured. When using SASL authentication you want to allow external clients, so make sure you have:
 - `inet_interfaces = all` or set to include specific external interfaces,
@@ -55,7 +55,7 @@ Example Playbook
 Testing
 -------
 
-The tests use Molecule and need Docker and rsync. They run on Ubuntu 24.04 and 26.04.
+The tests use Molecule and need Docker and rsync. They run on Ubuntu 24.04, Ubuntu 26.04 and Debian 13 (Trixie).
 ```sh
 pip install -r molecule/requirements.txt
 molecule test --all
