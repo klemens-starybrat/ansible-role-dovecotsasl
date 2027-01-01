@@ -21,7 +21,7 @@
   loop:
     - 11-auth-local.conf
     - 11-master-local.conf
-  notify: restart dovecot
+  notify: Restart dovecot
 
 # The files above are only fragments, so the configuration has to be checked as a whole.
 # Failing here prevents the restart handlers from running with a broken configuration.
@@ -29,16 +29,20 @@
   ansible.builtin.command: doveconf -n -c /etc/dovecot/dovecot.conf
   changed_when: false
 
-- ansible.builtin.import_tasks: group_restrict.yaml
+- name: Allow only members of the group to log in.
+  ansible.builtin.import_tasks: group_restrict.yaml
   when: dovecotsasl_group_restrict
 
-- ansible.builtin.import_tasks: group_restrict_disable.yaml
+- name: Allow all users to log in.
+  ansible.builtin.import_tasks: group_restrict_disable.yaml
   when: not dovecotsasl_group_restrict
 
-- ansible.builtin.import_tasks: postfix_config.yaml
+- name: Enable SASL authentication in Postfix.
+  ansible.builtin.import_tasks: postfix_config.yaml
   when: dovecotsasl_postfix_config_enabled
 
-- ansible.builtin.import_tasks: postfix_config_disable.yaml
+- name: Remove SASL authentication from Postfix.
+  ansible.builtin.import_tasks: postfix_config_disable.yaml
   when: not dovecotsasl_postfix_config_enabled
 
 # This also creates /var/spool/postfix/private, which is missing on Ubuntu 26.04 until Postfix is

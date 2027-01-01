@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: MIT
 ---
-- name: restart dovecot
-  ansible.builtin.service: name=dovecot state=restarted
-- name: restart postfix
-  ansible.builtin.service: name=postfix state=restarted
+- name: Restart dovecot
+  ansible.builtin.service:
+    name: dovecot
+    state: restarted
+- name: Restart postfix
+  ansible.builtin.service:
+    name: postfix
+    state: restarted
