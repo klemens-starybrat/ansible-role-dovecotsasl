@@ -13,4 +13,4 @@
     append_newline: true
     prepend_newline: true
     state: present
-  notify: restart postfix
+  notify: Restart postfix

@@ -5,4 +5,4 @@
     path: /etc/postfix/main.cf
     marker: "# {mark} ANSIBLE ROLE DOVECOTSASL MANAGED BLOCK"
     state: absent
-  notify: restart postfix
+  notify: Restart postfix

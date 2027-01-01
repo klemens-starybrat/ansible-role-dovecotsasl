@@ -21,7 +21,7 @@
         - bob pw1 LOGIN 535
 
     - name: The role rejects a broken configuration.
-      ansible.builtin.include_tasks: broken_config.yml
+      ansible.builtin.include_tasks: tasks/broken_config.yml
       loop:
         - path: /etc/dovecot/conf.d/99-broken.conf
           task: Validate Dovecot configuration.
